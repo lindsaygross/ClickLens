@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClickLens: compare YouTube thumbnails before you publish</title>
+<meta name="description" content="Drop in 2 to 4 thumbnails. A vision model trained on 3,480 YouTube videos ranks them, shows where it looked, and finds the closest thumbnails it has seen. Runs in your browser.">
+<meta property="og:title" content="ClickLens: compare YouTube thumbnails before you publish">
+<meta property="og:description" content="A thumbnail ranking model that runs in your browser, with a test of how far to trust it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd60a'/%3E%3Cpath d='M12 9.5v13l11-6.5z' fill='%230f0e0c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#compare">Skip to the tool</a>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="ClickLens home">
+    <span class="brand-mark" aria-hidden="true"></span>ClickLens
+  </a>
+  <nav aria-label="Sections">
+    <a href="#compare">Compare</a>
+    <a href="#spot">Beat the model</a>
+    <a href="#trust">Accuracy</a>
+    <a href="#how">How it works</a>
+    <a class="nav-code" href="https://github.com/lindsaygross/ClickLens">Code</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Thumbnail A/B testing, before you publish</p>
+    <h1>Which thumbnail <span class="hl">gets the click?</span></h1>
+    <p class="lede">Drop in 2 to 4 options. A vision model trained on 3,480 YouTube videos ranks them, shows where it looked, and pulls up the closest thumbnails it has seen. It runs in this tab, so your images never leave your device. It also comes with a test of its own limits, and they are real.</p>
+  </section>
+
+  <section id="compare" class="bench" aria-labelledby="compare-h">
+    <div class="bench-head">
+      <h2 id="compare-h">Compare</h2>
+      <p class="status" id="status" role="status" aria-live="polite">Model loads the first time you run it (17 MB).</p>
+    </div>
+
+    <div class="slots" id="slots" aria-label="Thumbnails to compare"></div>
+
+    <div class="drop" id="drop">
+      <input type="file" id="file" accept="image/*" multiple hidden>
+      <p><button type="button" class="link" id="pick">Choose images</button> or drop them anywhere on this panel. JPG, PNG or WebP.</p>
+    </div>
+
+    <div class="controls">
+      <label class="field">
+        <span>Match against</span>
+        <select id="niche">
+          <option value="">All niches</option>
+          <option value="gaming">Gaming</option>
+          <option value="travel">Travel</option>
+          <option value="fitness">Fitness</option>
+        </select>
+      </label>
+      <button type="button" class="btn ghost" id="example">Load a real pair</button>
+      <button type="button" class="btn ghost" id="clear" hidden>Clear</button>
+      <button type="button" class="btn primary" id="run" disabled>Rank thumbnails</button>
+    </div>
+    <div class="progress" id="progress" hidden><span id="bar"></span></div>
+
+    <div class="results" id="results" hidden>
+      <div class="results-head">
+        <h3>Ranking</h3>
+        <label class="toggle"><input type="checkbox" id="heat" checked> <span>Show where the model looked</span></label>
+      </div>
+      <ol class="cards" id="cards"></ol>
+      <p class="fine">The score is the model's probability that a thumbnail belongs with videos that outperformed their channel's size. Shaded edges are outside the model's view: it only reads the centre square of each image. On channels it has never seen, the ranking is close to a coin flip. <a href="#trust">How far to trust this</a>.</p>
+    </div>
+  </section>
+
+  <section id="spot" class="spot" aria-labelledby="spot-h">
+    <div class="section-head">
+      <p class="eyebrow">Spot check</p>
+      <h2 id="spot-h">Can you beat the model?</h2>
+      <p>Two real thumbnails from the same niche. One video pulled far more views than its channel size predicts, the other far fewer. Pick the winner, then see what the model picked.</p>
+    </div>
+    <div class="duel" id="duel">
+      <button type="button" class="duel-card" data-side="0" aria-label="Pick the left thumbnail"><img alt="" id="duel-img-0"><span class="duel-tag" id="duel-tag-0"></span></button>
+      <span class="vs" aria-hidden="true">vs</span>
+      <button type="button" class="duel-card" data-side="1" aria-label="Pick the right thumbnail"><img alt="" id="duel-img-1"><span class="duel-tag" id="duel-tag-1"></span></button>
+    </div>
+    <div class="duel-foot">
+      <p class="verdict" id="verdict" role="status" aria-live="polite">Loading a pair…</p>
+      <div class="tally">
+        <div><span class="tally-n" id="tally-you">0/0</span><span class="tally-l">You</span></div>
+        <div><span class="tally-n" id="tally-model">0/0</span><span class="tally-l">Model</span></div>
+        <button type="button" class="btn ghost" id="next" hidden>Next pair</button>
+      </div>
+    </div>
+    <p class="fine">Pairs come from the 522 videos the model did not train on. It has usually seen other thumbnails from the same channels, which makes this easier for it than a brand new channel would be. Creators sometimes swap thumbnails, so a few may differ from what was scraped.</p>
+  </section>
+
+  <section id="trust" class="trust" aria-labelledby="trust-h">
+    <div class="section-head">
+      <p class="eyebrow">Accuracy</p>
+      <h2 id="trust-h">How far to trust it</h2>
+      <p id="trust-lede">The model sorts thumbnails into three equal groups: low, medium and high performers. Guessing gets 33%.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="chart" id="chart" role="img" aria-label="Accuracy by test set"></div>
+      <div class="trust-notes">
+        <h3>What the numbers mean</h3>
+        <ul id="trust-points"></ul>
+      </div>
+    </div>
+    <div class="limits">
+      <h3>Limits worth knowing</h3>
+      <dl>
+        <div><dt>The label is a proxy</dt><dd>YouTube does not publish click-through rate. Each video is labelled by views per subscriber, adjusted for age, then split into thirds. Titles, topics and timing move that number as much as thumbnails do.</dd></div>
+        <div><dt>It sees the centre only</dt><dd>Images are resized and cropped to a centre square, so the left and right quarters of a 16:9 thumbnail never reach the model. Text or faces at the edges are ignored.</dd></div>
+        <div><dt>119 channels, 3 niches</dt><dd>Gaming, travel and fitness, scraped in April 2026. A channel's thumbnails share a style and mostly share a label, so the model partly learns which channels do well.</dd></div>
+        <div><dt>What it is good for</dt><dd>Seeing which known thumbnails yours resembles and what the model fixes on. For choosing between options, YouTube's own Test and Compare measures real viewers and should decide.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="how" class="how" aria-labelledby="how-h">
+    <div class="section-head">
+      <p class="eyebrow">Method</p>
+      <h2 id="how-h">How it works</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="step-n">01</span><h3>Collect</h3><p>3,480 videos from 119 channels through the YouTube Data API: thumbnail, views, subscribers, publish date.</p></li>
+      <li><span class="step-n">02</span><h3>Label</h3><p>Views per subscriber, divided by the log of the video's age, bucketed into low, medium and high thirds.</p></li>
+      <li><span class="step-n">03</span><h3>Train</h3><p>EfficientNet-B0 pretrained on ImageNet, last two blocks and a new classifier head fine-tuned on the thumbnails.</p></li>
+      <li><span class="step-n">04</span><h3>Explain</h3><p>Grad-CAM marks the regions that pushed the score up. The network's 1,280 number summary of each image finds look-alikes.</p></li>
+      <li><span class="step-n">05</span><h3>Ship</h3><p>The model is exported to ONNX with Grad-CAM written into the graph, and runs on WebAssembly in your browser.</p></li>
+    </ol>
+    <p class="credits">Built by <strong>Lindsay Gross</strong> (data pipeline), <strong>Arnav Mahale</strong> (modeling) and <strong>Sharmil Nanjappa</strong> (application). The original app used a FastAPI server and a React front end, both still in the <a href="https://github.com/lindsaygross/ClickLens">repository</a>. This page replaces the server with in-browser inference and adds the unseen-channel evaluation.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>ClickLens</span>
+  <span><a href="https://github.com/lindsaygross/ClickLens">Source on GitHub</a> · <a href="https://lindsaygross.me">lindsaygross.me</a></span>
+</footer>
+
+<script src="vendor/ort.wasm.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

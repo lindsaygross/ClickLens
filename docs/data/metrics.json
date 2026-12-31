@@ -1,0 +1,85 @@
+{
+  "n_videos": 3480,
+  "n_thumbnails_available": 3360,
+  "n_channels": 119,
+  "same_label_share_within_channel": 0.7477011494252873,
+  "shipped_checkpoint_original_test_split": {
+    "n": 514,
+    "accuracy": 0.5544747081712063,
+    "macro_f1": 0.5534203853854452,
+    "high_beats_low": 0.8051708217913204,
+    "auc_high_vs_rest": 0.7649395597838132
+  },
+  "retrained_video_split": {
+    "pooled": {
+      "accuracy": 0.55625,
+      "macro_f1": 0.5552924802864841,
+      "high_beats_low": 0.8156066056245912,
+      "auc_high_vs_rest": 0.764740120714816
+    },
+    "fold_accuracy": [
+      0.5372023809523809,
+      0.5491071428571429,
+      0.5833333333333334,
+      0.5550595238095238,
+      0.5565476190476191
+    ],
+    "fold_accuracy_std": 0.015158132831246255,
+    "by_niche": {
+      "fitness": {
+        "accuracy": 0.5740740740740741,
+        "macro_f1": 0.5361725610576887,
+        "high_beats_low": 0.8093457943925234,
+        "auc_high_vs_rest": 0.7407117181883537
+      },
+      "gaming": {
+        "accuracy": 0.6042154566744731,
+        "macro_f1": 0.5838642317018881,
+        "high_beats_low": 0.8590929043093248,
+        "auc_high_vs_rest": 0.8134306057889477
+      },
+      "travel": {
+        "accuracy": 0.49300411522633747,
+        "macro_f1": 0.4784533589026872,
+        "high_beats_low": 0.7378968047266828,
+        "auc_high_vs_rest": 0.7034348797700742
+      }
+    }
+  },
+  "retrained_channel_split": {
+    "pooled": {
+      "accuracy": 0.3568452380952381,
+      "macro_f1": 0.3536263235087862,
+      "high_beats_low": 0.5293340194154836,
+      "auc_high_vs_rest": 0.5067160017537572
+    },
+    "fold_accuracy": [
+      0.32432432432432434,
+      0.3808095952023988,
+      0.37668161434977576,
+      0.380466472303207,
+      0.32142857142857145
+    ],
+    "fold_accuracy_std": 0.02770426638236755,
+    "by_niche": {
+      "fitness": {
+        "accuracy": 0.3506944444444444,
+        "macro_f1": 0.2882045888453884,
+        "high_beats_low": 0.3720394315708616,
+        "auc_high_vs_rest": 0.35025161754133716
+      },
+      "gaming": {
+        "accuracy": 0.3770491803278688,
+        "macro_f1": 0.36929127662564715,
+        "high_beats_low": 0.5791633268445361,
+        "auc_high_vs_rest": 0.5606613290467506
+      },
+      "travel": {
+        "accuracy": 0.339917695473251,
+        "macro_f1": 0.3249786742936431,
+        "high_beats_low": 0.514889943892965,
+        "auc_high_vs_rest": 0.5121402083701219
+      }
+    }
+  }
+}
